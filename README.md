@@ -1,202 +1,629 @@
-# ShusthoSetu (সুস্থসেতু)
-## One Identity. Connected Care.
+# স্বাস্থ্য বন্ধু (Shasthyo Bondhu)
 
-**Event:** E-Health Hackathon & Symposium (Ministry of Health and Family Welfare, Government of the People's Republic of Bangladesh)  
-**Submission deadline:** 31 December 2026  
-**Team Name:** NSU_MediEasy  
-**Team Members:** Ahnaf Sadeed, Farhana, Sanzida Afrin  
-**Institution:** North South University, Dhaka, Bangladesh  
-**GitHub:** https://github.com/Ahnaf-Sadeed  
-**Primary thematic area:** 002 — Electronic Medical Record for Outpatients  
-**Related thematic areas:** 007 — Pharmacy; potential interoperability with 008 — Laboratory and 004 — Referral System  
-**Last updated:** 30 December 2026
+### Connected Care for Everyone.
+
+A patient-centred digital healthcare platform designed to make outpatient healthcare more connected, understandable, and accessible in Bangladesh.
+
+![Shasthyo Bondhu Logo](public/assets/logo.webp)
 
 ---
 
-## 1. Project Overview
+## Project Information
 
-ShusthoSetu is a privacy-first digital health identity and outpatient record concept designed for Bangladesh. It aims to make a patient's relevant medical history portable across participating hospitals while helping clinicians review existing medicines, reducing avoidable duplication and improving how patients understand their care instructions.
-
-The concept brings together four connected interfaces: a clinician-facing outpatient record, a legacy prescription digitisation bridge, a privacy-controlled hospital kiosk and a patient portal. A single health identity links the experience, while access to sensitive information is gated by authentication and recorded for later review.
-
-ShusthoSetu aligns directly with Bangladesh's national digital-health direction. Following the Ministry of Health and Family Welfare's (MOHFW) Shared Health Record (SHR) architecture and June 2026 parliamentary announcements targeting universal e-health cards by 2028 to help prevent medication duplication and improve clinical decision-making, ShusthoSetu focuses on the outpatient, pharmacy-review and patient-comprehension layer required at the point of care.
-
-The current submission prototype demonstrates the main user journeys with sample data. It is a front-end simulation and is not connected to live BM&DC, DGHS, DGDA or hospital systems.
-
----
-
-## 2. Problem Statement
-
-Outpatient care in Bangladesh frequently spans multiple facilities, paper prescriptions and disconnected records. Health experts have estimated that private providers deliver roughly two-thirds of healthcare services in the country, meaning a record confined solely to public hospitals misses a major share of a patient's real-world history. Meanwhile, while government hospital automation is expanding—with 87 government hospitals reported as operational in Parliament on 25 June 2026 (61 Upazila Health Complexes, 14 district hospitals, 2 medical college hospitals and 10 national-level hospitals)—digitising the wider public health network spans roughly 15,000 health facilities.
-
-When a patient moves between providers with paper records, clinicians often lack a consolidated view of medicines prescribed elsewhere. Brand-based prescribing compounds the risk that two different products share the same active ingredient. Published Bangladesh studies illustrate the persistent scale of these prescription-quality challenges:
-
-- **High polypharmacy and antibiotic use in Dhaka hospitals (2025):** A cross-sectional study of selected Dhaka hospitals reported an average of **5.14 medicines per prescription** (median 5, mode 4), with **20.25% (n = 81)** containing eight or more medicines and antibiotics appearing in **51% of encounters** (Rahman et al., 2025).
-- **Widespread absence of generic names (2024):** A study of **400 prescriptions** collected across randomly selected hospitals in southeastern Bangladesh (February–September 2021) found that **95% lacked generic names**, **50.3% lacked patient names**, and **40.50%** included essential medicines (Samadd et al., 2024).
-- **Prescription writing and decision errors baseline (2015):** An earlier single-site tertiary hospital audit of **200 prescriptions (978 drugs)** recorded **0% generic-name prescribing**, **78%** of prescriptions containing antibiotics, **76.5%** containing four or more drugs, and **769 prescription errors** (3.85 per prescription)—including **279** missing dose strengths (36.28%), **35** illegible handwritten drug names (4.55%), **31** improper abbreviations (4.03%), **409** drug interactions (53.19%) and **15** therapeutic duplications (1.95%) (Sultana et al., 2015).
-
-*Note: These figures come from facility- or region-specific studies and represent empirical context rather than a single nationwide error rate.*
-
-Public-facing hospital displays introduce an additional privacy risk if personal health information is visible before authentication. ShusthoSetu addresses these linked problems through a portable patient-identity record concept, active-ingredient matching, human-verified prescription digitisation and a kiosk flow that hides health details until PIN verification.
+| Field | Details |
+|---|---|
+| Project Name | স্বাস্থ্য বন্ধু (Shasthyo Bondhu) |
+| Tagline | Connected Care for Everyone |
+| Project Category | Digital Healthcare Platform |
+| Team Leader | Ahnaf Sadeed |
+| Team Members | Farhana, Sanzida Afrin |
+| Institution | North South University, Dhaka, Bangladesh |
+| Live Demo | https://shasthyo-bondhu.vercel.app/ |
+| GitHub Repository | https://github.com/Ahnaf-Sadeed/ShasthyoBondhu |
 
 ---
 
-## 3. Proposed Solution
+# 1. Project Overview
 
-### Module A — Clinician Outpatient Record
+Shasthyo Bondhu is a digital healthcare platform concept developed to improve continuity of outpatient care in Bangladesh.
 
-A clinician signs in through a demo BM&DC identity gate and searches for a patient using a Health ID or name. The prototype presents a consolidated medication list, selected lab information, visit history and access events. A prescription composer checks a curated brand-to-generic mapping before adding a medicine.
+Patients frequently visit multiple hospitals, clinics, and doctors while carrying separate prescriptions and laboratory reports. As a result, important medical information may remain scattered across different healthcare facilities, making it difficult for healthcare professionals to review a patient's complete medical history.
 
-An exact active-ingredient match triggers a high-priority duplicate warning. A same-class overlap triggers a caution for clinician review. These checks are decision-support prompts, not autonomous prescribing decisions.
+Shasthyo Bondhu aims to address this challenge through a connected digital health experience that brings together:
 
-### Module B — Legacy Prescription Bridge
+- A clinician-facing outpatient medical record.
+- A prescription digitisation and review interface.
+- A privacy-focused hospital kiosk.
+- A patient portal for understanding and tracking healthcare instructions.
 
-The OCR interface accepts a local prescription image or a demonstration sample and walks through four stages: image intake, text recognition, brand-to-generic matching and professional verification. The current OCR output is simulated. In a production system, uncertain handwriting, missing dose strengths and low-confidence medicine names would require mandatory verification by an authorised clinician or pharmacist before entering the patient's record.
+The platform is designed around a unified patient health identity. It aims to help authorised healthcare professionals review available medical information while allowing patients to understand their prescribed medicines, laboratory instructions, and follow-up schedules.
 
-### Module C — Privacy-Controlled Hospital Kiosk
+The current application is an interactive frontend prototype that demonstrates the proposed workflows using fictional patient records and simulated services. It is not connected to live government databases, hospital systems, or official healthcare APIs.
 
-The kiosk is designed for a vertical 9:16 public display with three distinct states:
+The long-term vision is to develop Shasthyo Bondhu into a secure and interoperable healthcare platform through authorised integration with relevant national digital health infrastructure.
 
-1. **Idle:** A neutral welcome and scan prompt. No health information is displayed.
-2. **Identity gate:** After a QR scan, the kiosk displays only a greeting, a masked or unmasked first name according to the patient's preference, and a PIN entry interface.
-3. **Authenticated view:** After successful PIN verification, the patient views a concise care summary and can request an audio readout. The demonstration enforces a **45-second inactivity countdown** and a manual **"Log out & clear screen"** action.
+# 2. Problem Statement
 
-The QR code in this prototype is an illustrative token containing no medicine list, diagnosis or lab result. Production deployment must use cryptographically secure opaque tokens with server-enforced authentication and session expiry.
+Outpatient healthcare in Bangladesh involves multiple healthcare providers, separate medical records, paper prescriptions, and disconnected laboratory services.
 
-### Module D — Patient Portal
+These challenges can affect the continuity of care and make it difficult for patients and healthcare professionals to access relevant medical information.
 
-The patient portal presents active medicines, selected lab information, a digital health identity card, a name-masking preference and recent access events. It is designed to help patients review their instructions and next steps without replacing medical or pharmacy advice.
+### Fragmented Medical Records
+
+Patients frequently visit different hospitals, clinics, and private chambers. Their previous prescriptions, laboratory reports, and medication histories may remain separated across different facilities.
+
+### Potential Duplicate Medication
+
+Different pharmaceutical brands can contain the same active ingredient. Without access to previous medication records, healthcare professionals may find it difficult to identify potential duplicate prescriptions.
+
+### Difficulty Understanding Prescriptions
+
+Patients may struggle to understand:
+
+- What each prescribed medicine is intended to treat.
+- When a medicine should be taken.
+- Whether it should be taken before or after meals.
+- How long the prescribed treatment should continue.
+- What to do when prescription instructions are unclear.
+
+### Unclear Laboratory Instructions
+
+Patients may receive laboratory test recommendations without fully understanding what the tests are generally used to investigate or how they relate to their follow-up care.
+
+### Follow-up and Treatment Tracking
+
+Patients can forget medicine schedules, treatment durations, and upcoming appointments, particularly when instructions are provided only on paper.
+
+### Public Healthcare Privacy
+
+Displaying medical information on public hospital screens or exposing sensitive information through QR codes can create privacy risks.
+
+Shasthyo Bondhu addresses these problems through a connected patient record concept, medication review, prescription explanations, authenticated kiosk access, and patient-facing follow-up tools.
+
+# 3. Proposed Solution: Four Connected Modules
+
+## A. Doctor Portal
+
+The Doctor Portal provides a demonstration interface for healthcare professionals to review patient information and manage outpatient records.
+
+**Features:**
+
+- Demonstration doctor login.
+- Sample BM&DC identity verification interface.
+- Patient search using Health ID or patient name.
+- Access to sample patient medical records.
+- Medication history and available laboratory information.
+- Previous visit information.
+- Brand-to-generic medicine matching.
+- Potential duplicate active-ingredient warnings.
+- Same-therapeutic-class medication overlap cautions.
+- Prescription composition workflow.
+- Patient follow-up and next appointment information.
+- Access event history.
+
+The medication matching feature is designed as clinical decision support. Potential conflicts are highlighted for professional review rather than automatically changing or approving prescriptions.
+
+## B. Prescription Explanation and Digitisation
+
+The prescription interface demonstrates how paper prescriptions could be brought into a digital healthcare workflow.
+
+**Features:**
+
+- Prescription image upload and demonstration samples.
+- Simulated text recognition workflow.
+- Brand-to-generic medicine mapping.
+- Medicine information review.
+- Professional verification stage.
+
+The platform also demonstrates patient-friendly explanations of prescribed medicines.
+
+For each available medicine, the patient-facing interface can present:
+
+- Medicine name.
+- Recorded purpose.
+- Prescribed instructions.
+- Before-meal or after-meal information.
+- Prescribed treatment duration.
+
+The objective is to make prescription instructions easier for patients to understand without replacing the advice of doctors or pharmacists.
+
+**Current limitation:** The prototype uses simulated OCR. It does not independently recognise and validate real handwritten prescriptions.
+
+## C. Smart Hospital Kiosk
+
+The Smart Kiosk is designed for a vertical 9:16 hospital display.
+
+It provides a guided process through which patients can access their healthcare information without exposing it to other people in public waiting areas.
+
+### Three-stage workflow
+
+**1. Welcome Screen**
+
+Displays a welcome message and QR scanning instruction without showing any medical information.
+
+**2. Patient Authentication**
+
+After a simulated QR scan, the patient is identified and asked to enter a separate PIN.
+
+Medical information remains hidden until authentication.
+
+**3. Authenticated Patient Care View**
+
+After successful authentication, the patient can access available prescription and healthcare information.
+
+### Additional Features
+
+- Patient identity verification demonstration.
+- PIN-protected access.
+- Medicine purpose explanations.
+- Simple prescription instructions.
+- Breakfast, Lunch, and Dinner medicine schedule.
+- Before-meal and after-meal instructions based on recorded prescription fields.
+- Printable medicine timetable.
+- Prescribed treatment duration.
+- Laboratory test explanations.
+- Optional browser-based voice readout.
+- 45-second inactivity countdown.
+- Automatic session reset.
+- Manual Log Out and Clear Screen option.
+
+The kiosk is designed to make healthcare instructions easier to understand, especially for patients who may find conventional prescriptions difficult to follow.
+
+A laboratory test recommendation is not treated as a confirmed diagnosis. The interface explains common purposes of tests and distinguishes general information from the clinician's recorded reason.
+
+## D. Patient Portal
+
+The Patient Portal brings together the patient's available healthcare information and follow-up instructions.
+
+**Features:**
+
+- Digital health identity card.
+- Patient information and name-masking preference.
+- Available medication information.
+- Patient-friendly medicine explanations.
+- Daily medication timetable.
+- Breakfast, Lunch, and Dinner schedule.
+- Before-meal and after-meal instructions.
+- Printable medication schedule.
+- Prescribed treatment duration.
+- Daily treatment completion checklist.
+- Available laboratory information and general explanations.
+- Next appointment information.
+- Live follow-up countdown.
+- Recent access events.
+
+The follow-up countdown helps patients see how much time remains before their next scheduled appointment.
+
+The treatment checklist is intended to help patients track their schedule. It does not replace medical advice or independently determine whether a medicine should be continued or discontinued.
+
+# 4. Medication Timetable and Patient Education
+
+One of the central features of Shasthyo Bondhu is making prescription instructions easier to understand.
+
+Instead of relying only on a conventional prescription, the platform presents a structured medication schedule.
+
+| Meal | Medicine | Instructions |
+|---|---|---|
+| Breakfast | Based on prescription | Before / After meal |
+| Lunch | Based on prescription | Before / After meal |
+| Dinner | Based on prescription | Before / After meal |
+
+The schedule can include the prescribed treatment duration and a printable format for patients.
+
+The daily completion checklist helps patients track their treatment progress.
+
+All medication timing, dosage, and duration must come from the recorded prescription. The platform does not independently determine doses or modify treatment.
+
+# 5. Laboratory Information and Follow-up
+
+Shasthyo Bondhu aims to make laboratory instructions easier for patients to understand.
+
+When a laboratory test is recorded, the patient-facing interface can explain:
+
+- Name of the test.
+- General clinical purpose.
+- What doctors commonly investigate using that test.
+- Recorded reason for ordering it, where available.
+- Relevant follow-up instructions.
+
+For example, an ECG can be explained as a test commonly used to assess the electrical activity and rhythm of the heart.
+
+A test recommendation does not confirm that a patient has a particular disease. Diagnosis and interpretation of results remain the responsibility of qualified healthcare professionals.
+
+The patient portal also displays a countdown to the next scheduled appointment, helping patients keep track of their follow-up dates.
+
+# 6. What Makes Shasthyo Bondhu Different?
+
+- **Connected Outpatient Records:** Designed to make relevant patient records accessible across participating healthcare facilities instead of keeping information isolated in individual institutions.
+
+- **Generic-Based Medication Review:** Identifies potential duplicate medicines by comparing active ingredients rather than relying only on brand names.
+
+- **Paper-to-Digital Bridge:** Recognises the continued use of handwritten and printed prescriptions and provides an assisted digitisation workflow.
+
+- **Privacy-Focused QR Access:** Separates patient identification from medical information. A QR scan alone does not expose the patient's care plan.
+
+- **Patient-Friendly Healthcare Instructions:** Combines medicine explanations, meal-time instructions, printable schedules, laboratory information, and appointment reminders.
+
+- **Follow-up Tracking:** Helps patients remember upcoming appointments and monitor their prescribed treatment schedule.
+
+- **Access History:** Demonstrates how patient-visible access records could improve transparency regarding medical record access.
+
+# 7. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 18 | Frontend application |
+| Vite 6 | Development and build environment |
+| JavaScript | Application logic |
+| Lucide React | Interface icons |
+| qrcode.react | QR code interface |
+| Browser localStorage | Demonstration data persistence |
+| CSS | Interface styling and responsiveness |
+| Git | Version control |
+| GitHub | Source code repository |
+| Vercel | Website deployment |
+
+# 8. Current Prototype Status and Limitations
+
+Shasthyo Bondhu is currently a working frontend demonstration.
+
+### Features Demonstrated
+
+- Four connected application modules.
+- Sample doctor authentication.
+- Sample patient selection and medical records.
+- Medication entry and brand-to-generic matching.
+- Duplicate medication and same-class warning demonstrations.
+- Simulated prescription digitisation.
+- QR-based patient identification demonstration.
+- PIN-protected kiosk workflow.
+- Patient-friendly prescription information.
+- Medication timetable and printing.
+- Treatment tracking checklist.
+- Laboratory information presentation.
+- Appointment and follow-up countdown.
+- Patient identity card.
+- Name-masking preference.
+- Demonstration access history.
+- Browser-based voice readout.
+
+### Current Technical Limitations
+
+The following services are not yet implemented as live production systems:
+
+- Real BM&DC credential verification.
+- DGHS Shared Health Record integration.
+- DGDA medicine catalogue synchronisation.
+- Production-grade handwritten prescription OCR.
+- Validated clinical AI or NLP services.
+- Secure server-side authentication.
+- Encrypted medical database.
+- Production access-control and audit infrastructure.
+- Live hospital and laboratory system integration.
+- Clinically validated medication decision-support rules.
+
+The prototype uses fictional demonstration data. Its browser-based authentication and storage mechanisms are not suitable for real patient records or clinical decision-making.
+
+These limitations are recognised as part of the project's future development plan.
+
+# 9. Real-World Implementation and Future Integration
+
+## 9.1 From Prototype to Real Healthcare Platform
+
+The current version of Shasthyo Bondhu demonstrates how a connected outpatient healthcare platform could work through its user interfaces and workflows.
+
+The next stage would involve developing the backend infrastructure, integrating authorised healthcare data sources, and validating the system with healthcare professionals.
+
+The objective is not to replace existing hospital management systems. Instead, Shasthyo Bondhu could act as an interoperability layer that allows authorised healthcare providers to access relevant patient information across participating institutions.
+
+The platform could gradually move from a standalone demonstration to a connected system through institutional partnerships and officially authorised APIs.
+
+## 9.2 Potential Official API Integrations
+
+In a real-world implementation, Shasthyo Bondhu could explore integration with relevant national healthcare infrastructure, subject to government approval, technical availability, and institutional agreements.
+
+### BM&DC: Professional Verification
+
+Potential integration with an authorised BM&DC verification service could help confirm the professional registration status of doctors before granting clinical access.
+
+This would replace the current demonstration doctor allowlist.
+
+### DGHS: Shared Health Record
+
+Integration with the DGHS Shared Health Record infrastructure could potentially support authorised exchange of patient medical information between participating healthcare facilities.
+
+This would help make relevant outpatient records available when patients move between different hospitals and clinics.
+
+### DGDA: Medicine Catalogue
+
+Integration with an approved medicine information source could provide updated information about:
+
+- Generic names.
+- Brand names.
+- Active ingredients.
+- Medicine strengths.
+- Dosage forms.
+- Relevant medicine classifications.
+
+This would improve the accuracy and maintainability of the medicine matching system.
+
+### Hospital Management Systems
+
+Integration with participating hospital systems could support:
+
+- Patient registration.
+- Outpatient visits.
+- Prescription records.
+- Appointment information.
+- Pharmacy workflows.
+- Medical history retrieval.
+
+### Laboratory Information Systems
+
+Integration with participating diagnostic facilities could allow authorised retrieval of:
+
+- Laboratory orders.
+- Test names.
+- Collection dates.
+- Verified results.
+- Measurement units.
+- Reference ranges.
+- Reporting laboratory information.
+
+### National Health Identity Infrastructure
+
+When an officially supported patient identity or e-health card service becomes available for integration, Shasthyo Bondhu could explore using it as the foundation for cross-facility patient identification.
+
+All such integrations would depend on official access, data-sharing permissions, technical standards, and institutional approval.
+
+## 9.3 Data Required for Real-World Implementation
+
+For the platform to work across different healthcare facilities, it would require structured and consistent medical information.
+
+| Data Category | Required Data Points |
+|---|---|
+| Patient Identity | Official Health ID, name, date of birth, contact information, identity verification status |
+| Medical History | Previous diagnoses, chronic conditions, allergies, relevant medical history |
+| Clinical Visits | Facility ID, doctor ID, visit date, symptoms, clinical notes |
+| Prescriptions | Generic name, brand name, strength, dosage form, dose, frequency, meal instructions, treatment duration |
+| Medication History | Active and discontinued medicines, start date, end date, prescribing doctor |
+| Laboratory Records | Test name, order date, clinical reason, result, unit, reference range, reporting laboratory |
+| Appointments | Appointment date, facility, doctor, follow-up reason, appointment status |
+| Professional Identity | Verified registration number, professional role, affiliated facility |
+| Access Records | User ID, patient ID, facility, access time, action performed, access purpose |
+| Patient Preferences | Consent status, preferred language, notification preferences, accessibility settings |
+
+Sensitive information should only be collected when necessary for the intended healthcare purpose.
+
+Data access would be governed by patient rights, applicable law, institutional agreements, and the permissions of the connected healthcare systems.
+
+## 9.4 Proposed Security Architecture
+
+Since the platform would handle sensitive medical information, security must be considered from the beginning of production development.
+
+### 1. Secure Authentication
+
+- Replace demonstration PIN login with secure server-side authentication.
+- Verify healthcare professionals through authorised registration services.
+- Implement multi-factor authentication for healthcare professionals.
+- Provide secure patient authentication and account recovery.
+- Use session expiry and appropriate login protection.
+
+### 2. Role-Based Access Control
+
+Different users should only access information required for their responsibilities.
+
+- Doctors: Relevant patient records and clinical information.
+- Pharmacists: Relevant medication and prescription information.
+- Laboratory personnel: Relevant laboratory orders and results.
+- Patients: Their own authorised healthcare information.
+- Administrators: Restricted operational and administrative information.
+
+### 3. Encryption and Data Protection
+
+- Use HTTPS/TLS for information transmitted between systems.
+- Encrypt sensitive information stored in databases and backups.
+- Use secure password hashing such as Argon2id.
+- Store cryptographic keys separately from application data.
+- Avoid embedding medical information directly inside QR codes.
+
+### 4. Secure QR and Kiosk Sessions
+
+- Generate random, opaque QR identifiers.
+- Require server-side patient authentication before releasing medical information.
+- Use short-lived sessions and automatic expiry.
+- Clear sensitive information from the kiosk when a session ends.
+- Prevent access to another patient's information after logout or timeout.
+
+### 5. Audit and Monitoring
+
+- Record who accessed a patient's information.
+- Record the healthcare facility and purpose of access.
+- Track record creation, modification, and viewing.
+- Protect audit logs against unauthorised alteration.
+- Establish procedures for detecting and responding to suspicious access.
+
+### 6. Backup and Recovery
+
+- Maintain encrypted backups.
+- Test recovery procedures regularly.
+- Define data retention and deletion policies.
+- Establish a documented incident response process.
+
+### 7. Legal and Regulatory Compliance
+
+Before handling real patient information, the production system would require a formal review against applicable Bangladesh data protection, medical confidentiality, cybersecurity, and healthcare regulations.
+
+The system would also require appropriate patient notices, lawful processing arrangements, consent management where applicable, and institutional approval.
+
+## 9.5 Data Interoperability and Standardisation
+
+For the platform to work across different hospitals, medical information should follow consistent structures and terminology.
+
+Potential standards and approaches include:
+
+- **HL7 FHIR:** For exchanging healthcare information between different systems.
+- **ICD-10:** For diagnosis classification where applicable.
+- **Standardised Medication Identifiers:** For consistent medicine and active-ingredient mapping.
+- **Standardised Laboratory Identifiers:** For consistent test names, measurement units, and results.
+- **Common Patient and Practitioner Resources:** For consistent patient, doctor, facility, and visit information.
+
+The final standards and mappings would be selected in coordination with relevant national health authorities and participating institutions.
+
+## 9.6 Practical Implementation Strategy
+
+A gradual implementation would be more realistic than attempting to connect every healthcare facility at once.
+
+### Stage 1: Controlled Demonstration
+
+- Improve the existing frontend prototype.
+- Test workflows using fictional records.
+- Gather feedback from doctors, pharmacists, and potential patients.
+- Validate the medication timetable and patient-facing explanations.
+- Improve usability and Bangla language support.
+
+### Stage 2: Single-Facility Pilot
+
+- Develop a secure backend and database.
+- Partner with one participating hospital or clinic.
+- Integrate with its existing patient registration and outpatient workflow.
+- Introduce verified professional accounts.
+- Test prescription and appointment workflows with institutional approval.
+
+### Stage 3: Pharmacy and Laboratory Integration
+
+- Connect participating pharmacy systems.
+- Synchronise approved medicine catalogues.
+- Integrate laboratory orders and verified results.
+- Test duplicate medication warnings against validated clinical datasets.
+
+### Stage 4: Multi-Facility Expansion
+
+- Establish approved data-sharing agreements.
+- Explore integration with national health infrastructure.
+- Expand participation to public and private facilities.
+- Improve Bangla support and accessibility.
+- Conduct ongoing security and clinical safety assessments.
+
+## 9.7 Clinical Governance and Responsible Use
+
+Shasthyo Bondhu is intended to support communication and continuity of care, not replace healthcare professionals.
+
+- Medicine explanations should be based on verified medicine information and actual prescriptions.
+- Dosage and treatment duration must come from an authorised prescription.
+- Duplicate medication alerts must be reviewed by a qualified professional.
+- OCR-generated prescription information must be verified before entering an official record.
+- Laboratory explanations should describe the purpose of a test without presenting an unconfirmed diagnosis.
+- AI-assisted features, if introduced, must be clinically validated and monitored.
+- Patients must be able to contact their healthcare provider when instructions are unclear.
+
+## 9.8 Long-Term Vision
+
+The long-term vision is to develop Shasthyo Bondhu from an interactive demonstration into a secure, interoperable outpatient healthcare platform.
+
+By connecting patient identity, clinical records, medication history, laboratory information, and follow-up instructions, the platform could help reduce information gaps between healthcare facilities and make medical instructions easier for patients to understand.
+
+The current prototype demonstrates the concept and its user workflows. Real-world implementation would depend on institutional partnerships, authorised API access, secure infrastructure, clinical validation, and compliance with applicable Bangladesh regulations.
+
+# 10. Implementation Roadmap
+
+### Phase 1: Prototype and Workflow Validation (Months 1–3)
+
+- Improve the existing application modules.
+- Gather feedback from doctors, pharmacists, and patients.
+- Refine the medicine catalogue and prescription workflows.
+- Improve Bangla language support.
+- Evaluate kiosk usability and patient privacy.
+- Define the requirements for a controlled pilot.
+
+### Phase 2: Secure Backend Development (Months 4–9)
+
+- Develop a dedicated backend API.
+- Introduce a PostgreSQL database.
+- Implement server-side authentication.
+- Add role-based access controls.
+- Implement secure patient identity and record-sharing mechanisms.
+- Improve OCR with mandatory human verification.
+- Conduct security and usability testing.
+- Prepare for approved institutional integrations.
+
+### Phase 3: Interoperability and Expansion (Months 10–18)
+
+- Explore approved healthcare-system integration.
+- Improve medicine catalogue and laboratory information.
+- Expand Bangla prescription recognition.
+- Develop low-bandwidth access and synchronisation.
+- Evaluate controlled pilots across participating healthcare facilities.
+
+# 11. Proposed Evaluation Metrics
+
+The following are proposed evaluation metrics for future controlled pilots, not measured results from the current prototype.
+
+| Category | Evaluation Metric |
+|---|---|
+| Medication Safety | Percentage of known exact generic duplicates correctly identified in a validated test dataset |
+| Prescription Digitisation | Median time required to review and verify a digitised prescription |
+| Prescription Completeness | Percentage of prescriptions containing required structured fields |
+| Patient Understanding | Percentage of patients able to explain their medicine schedule, purpose, and next appointment |
+| Kiosk Privacy | Target of zero medical information disclosures before authentication during security testing |
+| Session Management | Reliability of automatic session clearing after inactivity or logout |
+| Follow-up Continuity | Change in missed follow-up appointments during a controlled pilot |
+| Operational Performance | Time required to retrieve relevant patient medication history |
+| Auditability | Completeness of record access and modification logs |
+
+# 12. Risks and Mitigation
+
+| Potential Risk | Proposed Mitigation |
+|---|---|
+| Incorrect OCR recognition | Confidence thresholds, mandatory human verification, and correction tracking |
+| False medication duplicate alerts | Verified generic mapping and professional review |
+| Unauthorised access | Server-side authentication, role-based permissions, and audit monitoring |
+| Patient data exposure | Encryption, secure QR tokens, short-lived sessions, and privacy controls |
+| Poor connectivity | Low-bandwidth design and secure synchronisation |
+| Low adoption | Collaboration with doctors, pharmacists, patients, and facility administrators |
+| Interoperability challenges | Standardised data structures and approved institutional integration |
+| Incorrect patient information | Identity verification and data validation procedures |
+
+# 13. Development Team
+
+Shasthyo Bondhu is developed by a team of students from North South University.
+
+- **Ahnaf Sadeed** - Team Leader
+- **Farhana** - Team Member
+- **Sanzida Afrin** - Team Member
+
+**North South University**  
+Dhaka, Bangladesh.
+
+# 14. Conclusion
+
+Shasthyo Bondhu proposes a practical approach to making outpatient healthcare more connected, understandable, and accessible.
+
+By bringing together medical records, medication review, prescription explanations, hospital kiosk access, laboratory information, and patient follow-up tools, the platform addresses several practical challenges in everyday healthcare.
+
+The current prototype demonstrates how these services could work together through a unified patient-facing experience.
+
+Although the present version is not connected to official healthcare databases or production medical services, its modular design provides a foundation for future development.
+
+With authorised API integration, secure backend infrastructure, institutional partnerships, and clinical validation, Shasthyo Bondhu could gradually evolve into a practical healthcare platform supporting both patients and healthcare professionals in Bangladesh.
+
+**One Identity. Connected Care.**
 
 ---
 
-## 4. What Is Innovative About the Approach?
+# 15. Project Links
 
-- **Portability across public and private care:** Anchored to a patient identity rather than a single facility's siloed database, preparing for integration with DGHS's Shared Health Record model.
-- **Active-ingredient medication review:** Compares generic ingredients and therapeutic classes—not brand names alone—directly addressing low generic-name prescribing rates documented in Bangladesh.
-- **Paper-to-digital transition bridge:** Recognises that legacy paper prescriptions will remain common during the national rollout and routes digitised entries through human review.
-- **Privacy-first public access:** Separates QR identification from health-data disclosure, keeping sensitive information hidden behind PIN authentication and automatic screen clearing.
-- **Patient comprehension and accessibility:** Plain-language medicine purposes, follow-up prompts and optional speech playback help patients understand prescriptions after leaving busy OPDs.
-- **Auditability by design:** Logs which professional identity accessed a profile, from which facility and when, making access visible to the patient.
+- **Live Application:** https://shasthyo-bondhu.vercel.app/
+- **GitHub Repository:** https://github.com/Ahnaf-Sadeed/ShasthyoBondhu
 
 ---
 
-## 5. Intended Users and Stakeholders
+**Developed by:**
 
-- Outpatient clinicians and authorised healthcare professionals
-- Patients and caregivers (including those using shared hospital kiosks)
-- Hospital pharmacies and pharmacists
-- Laboratory and diagnostic services
-- Public and private healthcare facilities
-- Health-system administrators and national agencies (MOHFW, DGHS, BM&DC, DGDA)
+Ahnaf Sadeed (Team Leader)  
+Farhana (Team Member)  
+Sanzida Afrin (Team Member)
 
----
+North South University, Dhaka, Bangladesh.
 
-## 6. Prototype Status
-
-The local React prototype currently demonstrates:
-
-- Clinician login using a sample BM&DC allowlist
-- Patient selection and sample longitudinal outpatient record
-- Medication entry with demo exact-duplicate and same-class overlap alerts
-- Simulated OCR workflow and curated brand-to-generic medicine mapping
-- Portrait 9:16 kiosk with simulated QR scan, PIN gate and 45-second inactivity reset
-- Patient portal with sample medication and lab information
-- QR identity card, name-masking preference, audit events and browser speech playback
-- Local demo persistence using browser `localStorage`
-
-**Not yet implemented (planned for pilot phases):** live BM&DC verification against `verify.bmdc.org.bd`, DGHS Shared Health Record or hospital system integration, DGDA medicine catalogue synchronisation, production OCR engine, validated clinical AI/NLP service, server-side authentication, encrypted backend database, tamper-resistant audit storage and clinically validated decision-support rules.
-
----
-
-## 7. Privacy, Safety and Bangladesh Regulatory Alignment
-
-The prototype uses fictional demonstration data and **must not** be used with real patient records. Client-side controls illustrate the target workflow only and do not provide production security.
-
-A production pilot must comply with Bangladesh's **Personal Data Protection Act, 2026** (*ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬*, Act No. 63 of 2026), published in the official Gazette on 10 April 2026 (repealing the Personal Data Protection Ordinance, 2025 and its 2026 amendment under Section 44). Under the Act, most provisions are treated as effective from 6 November 2025, while Section 23 (Chief Data Officer) and Sections 31–35 (complaints, fines and compensation) take effect on a future date set by Government gazette notification. Because secondary implementing regulations—covering breach timelines, retention schedules, security standards and cross-border transfer rules—remain under development as of late 2026, formal legal review against the prevailing official **Bangla** text (Section 45) is required before handling real patient data.
-
-| Production requirement | ShusthoSetu design control | Relevant Bangladesh framework |
-| --- | --- | --- |
-| **Sensitive health data protection & privacy by design** | Minimal data exposure on kiosk; name masking; opaque QR references carrying zero medical payload | PDPA 2026 defines health data (*স্বাস্থ্যসম্পর্কিত উপাত্ত*) as sensitive personal data; **s. 22** (privacy by design) |
-| **Lawful basis, consent & transparency** | Clear patient consent flows, plain-language notices and visible access history; separate policy for emergencies | PDPA 2026 **s. 5** (verifiable consent), **s. 7** (health-worker treatment & emergency grounds), **s. 10(4)** (non-waivable rights), **s. 15–16** (notice & purpose limitation), **s. 24** (emergency/public-health exemption) |
-| **Automated decision-support safeguards** | Duplicate and class-overlap prompts require clinician review; OCR outputs require human sign-off; clear user notice | PDPA 2026 **s. 13** (duty to inform before automated processing & right to withdraw consent) |
-| **Technical security & vendor governance** | Server-side RBAC, secure password hashing, short-lived kiosk sessions, encryption in transit and at rest, pseudonymisation, regular testing | PDPA 2026 **s. 8** (fiduciary liability for processors/vendors), **s. 17** (pseudonymisation, encryption, recovery, testing) |
-| **Auditability, retention & breach readiness** | Tamper-resistant, patient-visible access logs and documented incident-response procedure | PDPA 2026 **s. 18** (retention limits), **s. 19** (minimum 5-year processing register), **s. 20** (breach notification to the National Data Management Authority) |
-| **Professional & medicine governance** | Integration roadmap for verified clinician credentials and official national drug registries | **BM&DC** register (`verify.bmdc.org.bd`) and medical confidentiality rules; **DGDA** (`dgda.gov.bd`) under the **Drug and Cosmetics Act, 2023** |
-
-*Note: Once Sections 31–35 commence, PDPA 2026 authorises administrative fines of up to BDT 25 lakh (up to BDT 50 lakh for significant data fiduciaries under s. 32), with higher penalties for repeat breaches. ShusthoSetu assists clinical judgement and does not independently diagnose, prescribe, discontinue medicines or modify doses.*
-
----
-
-## 8. Implementation Roadmap
-
-**Phase 1 — Prototype and workflow validation (Months 1–3)**  
-Validate the four user journeys with outpatient clinicians, pharmacists and patient representatives. Refine the curated medicine catalogue, kiosk ergonomics, Bangla wording and privacy flows. Define scope and governance for a controlled pilot at a participating OPD and pharmacy.
-
-**Phase 2 — Controlled pilot and interoperability preparation (Months 4–9)**  
-Build a hardened backend implementing server-side authentication, RBAC, encrypted storage and tamper-resistant audit logs. Test low-bandwidth resilience, evaluate technical integration options for BM&DC verification and DGDA drug-catalogue mapping, and conduct independent security, usability and PDPA 2026 compliance reviews prior to processing any real patient data.
-
-**Phase 3 — Scaled interoperability (Months 10–18)**  
-Subject to regulatory approvals, pilot evaluation outcomes and institutional agreements, expand participation across both public and private facilities and align data exchange with MOHFW/DGHS Shared Health Record (SHR) standards and the ongoing national e-health card pilot (planned for >90% resident coverage across six pilot districts by May 2027, toward the 2028 nationwide target). Expand Bangla language support, human-in-the-loop OCR accuracy and operational analytics.
-
----
-
-## 9. Proposed Evaluation Metrics and Pilot KPIs
-
-Because the current build is a front-end simulation, the following metrics represent **proposed targets for a controlled Phase 2 pilot**, not measured results from the prototype:
-
-| Category | Proposed KPI | Target / measurement method (controlled pilot) |
-| --- | --- | --- |
-| **Medication safety** | Duplicate active-ingredient catch rate | Percentage of seeded/real same-ingredient conflicts flagged accurately during prescription composition before sign-off, validated against pharmacist audit |
-| **Prescription digitisation** | OCR verification time & correction rate | Median pharmacist/clinician review time per scanned paper prescription and percentage of fields requiring manual edit prior to approval |
-| **Kiosk privacy & usability** | Unauthenticated exposure & session reset reliability | 0 health-data disclosures prior to PIN verification in security testing; 100% session clearing at 45 seconds of inactivity or manual logout |
-| **Patient comprehension** | Post-visit recall of timing & purpose | Exit-survey comparison of patients using kiosk summary / audio readout versus standard paper instructions alone |
-| **Operational fit** | Clinician task completion & low-bandwidth load | Median seconds to look up a patient's active medications and page-load performance under typical hospital network conditions |
-| **Audit & compliance** | Access-log completeness | 100% of record reads/writes logged with actor ID, facility ID, timestamp and purpose, retained for at least five years per PDPA 2026 s. 19 |
-
----
-
-## 10. Risks and Mitigations
-
-| Risk | Mitigation |
-| --- | --- |
-| **Incorrect OCR reading** | Confidence thresholds, mandatory human verification and correction tracking |
-| **False duplicate alert** | Generic ingredient mapping governance and clinician override with documented reason |
-| **Poor connectivity** | Resilient low-bandwidth operation and safe local queuing with secure sync rules |
-| **Unauthorised access** | Server-side authentication, least-privilege roles, short session expiry and audit review |
-| **Low adoption** | Co-design with clinicians, pharmacists, patients and facility administrators |
-| **Interoperability complexity** | Align data models and exchange methods with national SHR standards through technical review |
-
----
-
-## 11. Team — NSU_MediEasy
-
-- **Ahnaf Sadeed**
-- **Farhana**
-- **Sanzida Afrin**
-
-*North South University, Dhaka, Bangladesh*
-
----
-
-## 12. Conclusion
-
-ShusthoSetu proposes a practical way to connect outpatient records, medication review and patient-facing care instructions around a portable health identity. Its central design principle is that health information should follow the patient while remaining protected from unauthorised access. The current prototype makes the core workflows tangible for evaluation; the next stage is clinical validation, secure backend engineering and carefully governed pilot testing.
-
----
-
-## 13. References
-
-1. **E-Health Hackathon & Symposium (Bangladesh)** — Ministry of Health and Family Welfare, People's Republic of Bangladesh (Strategic Partner: WHO; Digital Transformation Partner: ADN Telecom; Gold Sponsor: Incepta Pharmaceuticals). Submission deadline: 31 December 2026. https://ehealthhackathonbd.org/ | https://ehealthhackathonbd.org/register/participant | https://ehealthhackathonbd.org/bootcamp
-2. **Bangladesh Sangbad Sangstha (BSS), 10 June 2026** — *"Every citizen to get e-health cards by 2028: Health Minister"* (parliamentary statement by Health Minister Sardar Md. Sakhawat Husain citing digital health IDs, preventing drug duplication, and AI-based national e-prescriptions). https://www.bssnews.net/js-session/394399 (also covered by The Business Standard / UNB: https://www.tbsnews.net/bangladesh/health/every-citizen-get-e-health-cards-2028-health-minister-1459186)
-3. **Bangladesh Sangbad Sangstha (BSS), 25 June 2026** — *"Comprehensive automation system currently operational in 87 govt hospitals: Minister"* (including the draft TAPP for a five-district health ID / e-health card pilot). https://www.bssnews.net/js-session/399613
-4. **Jonda Health, 5 October 2026** — *"Bangladesh's Health ID and Shared Health Record: Getting Hospital Data Ready to Connect"* (summarising the 87 automated hospital breakdown, January 2024 Health ID pilot, ~15,000 facilities scope citing *The Daily Star*, and ~two-thirds private-sector care share citing *The Business Standard*). https://www.jonda.health/articles/bangladesh-health-id-shared-health-record
-5. **New Age (Jahidul Islam), 3 November 2026** — *"Govt eyes 90pc e-health card coverage in 6 dists by May"* (Health Services Division first-phase pilot targeting >90% e-health card coverage across six districts by May 2027).
-6. **Personal Data Protection Act, 2026 (*ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬*), Act No. 63 of 2026** — Laws of Bangladesh, official Bangla text: https://bdlaws.minlaw.gov.bd/act-details-1692.html | Official Gazette PDF (10 April 2026): https://www.dpp.gov.bd/upload_file/gazettes/61156_38449.pdf
-7. **Legal summaries of PDPA 2026 (unofficial English analyses):**
-   - TRW (21 October 2026), *"Health Data Protection in Bangladesh: 2026 Mistakes to Avoid"*: https://trw.co/health-data-protection-in-bangladesh/
-   - FrithX (23 December 2026), *"Personal Data Protection Act 2026 (Bangladesh) in English: Summary by Section"*: https://www.frithx.com/blog/personal-data-protection-act-2026-english/
-   - The Justice Corner (13 December 2026), *"Personal Data Protection Act 2026 in Bangladesh"*: https://justicecornerbd.com/blogs/personal-data-protection-act-2026-in
-8. **Rahman, M. T., Talha, M. A., Karim, S., Haque, M. F., & Labu, Z. K. (2025)** — *"Investigation of Prescribing Patterns and Rationality in Selected Hospitals of Dhaka city, Bangladesh: a Cross-Sectional Study"*, *Dhaka University Journal of Pharmaceutical Sciences*, 24(2): 187–196. DOI: https://doi.org/10.3329/dujps.v24i2.86369 | https://banglajol.info/index.php/JPharma/article/view/86369
-9. **Samadd, M. A., Munia, A. T., Ferdousi, M. J., Sikdar, K. M. Y. K., Islam, M. A., Al Hossain, A. S. M. M., & Sarkar, M. R. (2024)** — *"Analgesic and Proton Pump Inhibitor Combinations in Prescriptions: An Insights from the Southeastern Region of Bangladesh"*, *Malaysian Journal of Medicine and Health Sciences*, 20(4): 107–113. DOI: `10.47836/mjmhs20.4.14` | https://www.researchgate.net/publication/382918127_Analgesic_and_Proton_Pump_Inhibitor_Combinations_in_Prescriptions_An_Insights_from_the_Southeastern_Region_of_Bangladesh
-10. **Sultana, F. et al. (2015)** — *"Prescribing Pattern and Prescription Errors: A Study at a Tertiary Care Hospital of Bangladesh"*, *Bangladesh Pharmaceutical Journal*, 18(1): 20–24. https://www.banglajol.info/index.php/BPJ/article/view/23509/16115
-11. **Regulatory portals:** Bangladesh Medical & Dental Council (BM&DC) verification service (`verify.bmdc.org.bd`); Directorate General of Drug Administration (DGDA) (`dgda.gov.bd`, Drug and Cosmetics Act, 2023).
+*Shasthyo Bondhu: Connected Care for Everyone.*
